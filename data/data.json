@@ -88,17 +88,7 @@
         "Sale Letters module for booking, pricing, and vehicle deal summaries",
         "Flutter mobile app: attendance clock-in/out, leave requests, and employee self-service profile"
       ],
-      "images": [
-        { "src": "/image erp project/1dashboard.png",         "label": "ERP Dashboard",          "type": "web" },
-        { "src": "/image erp project/hrdashboard.png",        "label": "HR Dashboard",            "type": "web" },
-        { "src": "/image erp project/posdashboard.png",       "label": "POS Dashboard",           "type": "web" },
-        { "src": "/image erp project/pos.png",                "label": "POS – Point of Sale",     "type": "web" },
-        { "src": "/image erp project/salelatter.png",         "label": "Sale Letters",            "type": "web" },
-        { "src": "/image erp project/landingpage.png",        "label": "Customer Landing Page",   "type": "web" },
-        { "src": "/image erp project/loginapp.png",           "label": "Mobile App – Login",      "type": "mobile" },
-        { "src": "/image erp project/appconfirmattendace.png","label": "Mobile – Clock In",       "type": "mobile" },
-        { "src": "/image erp project/appprofilepage.png",     "label": "Mobile – Profile",        "type": "mobile" }
-      ],
+      "images": [],
       "tags": [
         "Laravel",
         "Vue.js",
@@ -106,7 +96,7 @@
         "PostgreSQL"
       ],
       "github": "",
-      "demo": ""
+      "demo": "https://erpcsv.vercel.app/"
     }
   ],
   "skills": [

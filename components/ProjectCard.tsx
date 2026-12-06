@@ -12,26 +12,52 @@ import type { Project } from '@/lib/data';
 export default function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
   const hasGallery = (project.images?.length ?? 0) > 0;
+  const hasDemoOnly = !hasGallery && Boolean(project.demo);
+  const isInteractive = hasGallery || hasDemoOnly;
+
+  const handleCardActivate = () => {
+    if (hasGallery) {
+      setOpen(true);
+    } else if (project.demo) {
+      window.open(project.demo, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   return (
     <>
       <article
         className={`group relative flex flex-col rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-strong ${
           project.featured ? 'sm:col-span-2' : ''
-        } ${hasGallery ? 'cursor-pointer' : ''}`}
-        onClick={() => { if (hasGallery) setOpen(true); }}
-        role={hasGallery ? 'button' : undefined}
-        tabIndex={hasGallery ? 0 : undefined}
-        onKeyDown={(e) => { if (hasGallery && (e.key === 'Enter' || e.key === ' ')) setOpen(true); }}
-        aria-label={hasGallery ? `View ${project.title} details` : undefined}
+        } ${isInteractive ? 'cursor-pointer' : ''}`}
+        onClick={() => { if (isInteractive) handleCardActivate(); }}
+        role={hasGallery ? 'button' : hasDemoOnly ? 'link' : undefined}
+        tabIndex={isInteractive ? 0 : undefined}
+        onKeyDown={(e) => {
+          if (isInteractive && (e.key === 'Enter' || e.key === ' ')) {
+            if (e.key === ' ') e.preventDefault();
+            handleCardActivate();
+          }
+        }}
+        aria-label={
+          hasGallery
+            ? `View ${project.title} details`
+            : hasDemoOnly
+              ? `Open ${project.title} landing page`
+              : undefined
+        }
       >
-        {/* "View project" hint shown on hover when has gallery */}
-        {hasGallery && (
+        {/* "View project" / "Visit site" hint shown on hover */}
+        {hasGallery ? (
           <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2.5 py-1 text-[10px] font-medium text-muted opacity-0 transition-opacity group-hover:opacity-100">
             <Images size={10} />
             View project
           </span>
-        )}
+        ) : hasDemoOnly ? (
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full border border-line bg-elevated px-2.5 py-1 text-[10px] font-medium text-muted opacity-0 transition-opacity group-hover:opacity-100">
+            Visit site
+            <ArrowUpRight size={10} />
+          </span>
+        ) : null}
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <h3 className="text-sm font-semibold">{project.title}</h3>
@@ -104,9 +130,9 @@ export default function ProjectCard({ project }: { project: Project }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-ink"
+                className="inline-flex items-center gap-1 text-xs font-medium text-purple transition-opacity hover:opacity-80"
               >
-                Live demo
+                Live demo · {project.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')}
                 <ArrowUpRight size={13} />
               </a>
             )}
