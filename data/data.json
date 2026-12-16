@@ -74,6 +74,53 @@
   ],
   "projects": [
     {
+      "title": "Kafe — Interactive Map & Place Pinning",
+      "featured": true,
+      "status": "",
+      "role": "Full-Stack Developer",
+      "period": "2026 — Present",
+      "description": "Bilingual (English / Khmer) interactive map web app for discovering, pinning, organizing, and sharing favorite cafés, food spots, and study spaces, backed by an RBAC-protected admin and observability console.",
+      "highlights": [
+        "Full-screen MapLibre GL 6 map with custom category pin sprites, bounding-box filtering, and Light / Street / Satellite tile layers",
+        "Drop custom pins with photo galleries (WebP optimization & EXIF stripping via sharp), vibe tags, and dynamic category filters",
+        "Personal collections, saved favorites, and deep-link spot sharing (/?spot=... & /?collection=...)",
+        "Bilingual EN / Khmer UI with Kantumruy Pro typography and per-plan pin & attachment quotas (Free / Pro / Unlimited)",
+        "RBAC Admin Console with user, role/permission, plan, category, activity audit log, and API/Web error log management"
+      ],
+      "images": [
+        {
+          "src": "/imagekafeproj/homepage.png",
+          "label": "Interactive Map & Spot Discovery",
+          "type": "web"
+        },
+        {
+          "src": "/imagekafeproj/login.png",
+          "label": "Bilingual Sign-In (EN / ខ្មែរ)",
+          "type": "web"
+        },
+        {
+          "src": "/imagekafeproj/Plans.png",
+          "label": "Profile, Pin Quotas & Plans",
+          "type": "web"
+        },
+        {
+          "src": "/imagekafeproj/dsahboard.png",
+          "label": "Admin & Observability Console",
+          "type": "web"
+        }
+      ],
+      "tags": [
+        "Nuxt 4",
+        "Vue.js",
+        "MapLibre GL",
+        "NestJS",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "github": "",
+      "demo": ""
+    },
+    {
       "title": "ERP & Employee Mobile App",
       "featured": true,
       "status": "",

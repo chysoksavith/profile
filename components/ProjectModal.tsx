@@ -134,7 +134,9 @@ export default function ProjectModal({ project, onClose }: Props) {
                         <span className="size-2.5 rounded-full bg-yellow-400" />
                         <span className="size-2.5 rounded-full bg-green-400" />
                         <div className="mx-2 flex-1 rounded bg-line px-2 py-0.5 text-[10px] text-subtle truncate">
-                          company-erp.app
+                          {project.demo
+                            ? project.demo.replace(/^https?:\/\//, '').replace(/\/$/, '')
+                            : `${project.title.split('—')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')}.app`}
                         </div>
                       </div>
                       <div className="relative aspect-video w-full overflow-hidden bg-canvas">
@@ -248,7 +250,7 @@ export default function ProjectModal({ project, onClose }: Props) {
             {/* ── Right: Info ── */}
             <div className="flex flex-col gap-5 border-t border-line p-6 lg:w-[42%] lg:overflow-y-auto lg:border-l lg:border-t-0">
               {/* Header */}
-              <div>
+              <div className="pr-8">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="text-xl font-bold tracking-tight text-ink">
                     {project.title}
@@ -309,25 +311,33 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
 
               {/* Platform summary */}
-              <div className="rounded-xl border border-line bg-elevated/60 p-3.5">
-                <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">
-                  Platforms
-                </h3>
-                <div className="space-y-1.5 text-sm text-muted">
-                  {webImages.length > 0 && (
-                    <div className="flex items-center gap-2">
-                      <Monitor size={13} className="shrink-0 text-accent" />
-                      <span>Web ERP — {webImages.length} screens</span>
-                    </div>
-                  )}
-                  {mobileImages.length > 0 && (
-                    <div className="flex items-center gap-2">
-                      <Smartphone size={13} className="shrink-0 text-accent" />
-                      <span>Flutter Mobile App — {mobileImages.length} screens</span>
-                    </div>
-                  )}
+              {(webImages.length > 0 || mobileImages.length > 0) && (
+                <div className="rounded-xl border border-line bg-elevated/60 p-3.5">
+                  <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-subtle">
+                    Platforms
+                  </h3>
+                  <div className="space-y-1.5 text-sm text-muted">
+                    {webImages.length > 0 && (
+                      <div className="flex items-center gap-2">
+                        <Monitor size={13} className="shrink-0 text-accent" />
+                        <span>
+                          Web App — {webImages.length}{' '}
+                          {webImages.length === 1 ? 'screen' : 'screens'}
+                        </span>
+                      </div>
+                    )}
+                    {mobileImages.length > 0 && (
+                      <div className="flex items-center gap-2">
+                        <Smartphone size={13} className="shrink-0 text-accent" />
+                        <span>
+                          Mobile App — {mobileImages.length}{' '}
+                          {mobileImages.length === 1 ? 'screen' : 'screens'}
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Links */}
               {(project.github || project.demo) && (
