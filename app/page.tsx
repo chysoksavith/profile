@@ -44,8 +44,8 @@ export default function Home() {
                 About me
               </h2>
               <p className="text-sm leading-relaxed text-muted sm:text-base">
-                A Web Developer & IT Engineer based in Phnom Penh, Cambodia. Currently
-                pursuing a Master of Information Technology Engineering at the{' '}
+                A Web Developer & IT Engineer based in Phnom Penh, Cambodia, with a
+                Bachelor of Information Technology Engineering from the{' '}
                 <span className="text-ink font-medium">
                   Royal University of Phnom Penh (RUPP)
                 </span>
